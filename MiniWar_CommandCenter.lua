@@ -6,10 +6,10 @@ end
 -- =====================================================================
 -- ตัวแปรที่แก้ง่าย (แก้ตรงนี้ที่เดียว)
 -- =====================================================================
-local USER_BG_URL = ""   -- ลิงก์รูปพื้นหลังแบบตรงๆ (.png/.jpg) ถ้าใส่ จะใช้ก่อน
+local USER_BG_URL = "https://i.postimg.cc/nhLzvzQJ/Screenshot-20261219-131743.jpg"   -- ลิงก์รูปพื้นหลังแบบตรงๆ (.png/.jpg) ถ้าใส่ จะใช้ก่อน
 local USER_BG_B64 = ""   -- หรือวาง base64 ของรูปตรงนี้ (จะมี data:image/...;base64, นำหน้าหรือขึ้นบรรทัดใหม่ก็ได้)
 -- ถ้าเว้นว่างทั้งสองอย่าง จะใช้รูปเริ่มต้นที่ฝังไว้
-local UI_FALLBACK_TRANSPARENCY = 0.25 -- ตอนไม่มีรูป: พื้นหลังดำ/เทา โปร่งใส 0-1 (0.25 = เห็นพื้นหลังเกมนิดๆ)
+local UI_FALLBACK_TRANSPARENCY = 0.65 -- ตอนไม่มีรูป: พื้นหลังดำ/เทา โปร่งใส 0-1 (0.25 = เห็นพื้นหลังเกมนิดๆ)
 local LOW_LAG_ON_RUN = true -- ลดแลคแบบเบาๆ ตอนรัน (ปิดเงา/เอฟเฟกต์หน้าจอ) ตั้ง false ถ้าไม่ต้องการ
 -- =====================================================================
 
@@ -48,20 +48,20 @@ local Config = {
 	ExpBuyInterval = 0.3,
 
 	AttackHeight = 8,
-	MinAttackHeight = -10,
-	MaxAttackHeight = 20,
+	MinAttackHeight = -30,
+	MaxAttackHeight = 50,
 	BehindDist = 4,          -- ลอยอยู่ข้างหลังมอนกี่ studs (ติดลบ = ข้างหน้า)
-	MinBehind = -20,
-	MaxBehind = 20,
+	MinBehind = -30,
+	MaxBehind = 30,
 	FaceFlat = true,         -- หันหน้าเข้าหามอนแนวนอนเสมอ (ตัวไม่เอียง)
-	SkillSpamInterval = 0.05,
+	SkillSpamInterval = 0,
 	SkillRange = 200,            -- ออโต้สกิล: ระยะเป้าหมาย (studs)
-	SkillRecast = 0.6,           -- ออโต้สกิล: เว้นกี่วินาทีก่อนยิงสกิลเดิมซ้ำ (ตอนไม่เปิด No Cooldown)
-	NoCdRepeat = 2,              -- No Cooldown: ยิงสกิลซ้ำเพิ่มกี่รอบหลังเรากดสกิล
-	DashInterval = 0.04,         -- ปุ่ม Dash บนจอ: กดค้างแล้วยิงถี่แค่ไหน
+	SkillRecast = 0,           -- ออโต้สกิล: เว้นกี่วินาทีก่อนยิงสกิลเดิมซ้ำ (ตอนไม่เปิด No Cooldown)
+	NoCdRepeat = 1,              -- No Cooldown: ยิงสกิลซ้ำเพิ่มกี่รอบหลังเรากดสกิล
+	DashInterval = 0,         -- ปุ่ม Dash บนจอ: กดค้างแล้วยิงถี่แค่ไหน
 	DashUseClick = true,         -- Dash: คลิกปุ่ม Dodge ของเกมด้วย (นอกจากกดปุ่ม Q)
-	SkillHold = 0.12,            -- ออโต้สกิล: กดปุ่มค้างกี่วินาที (ปุ่มจริงผ่าน VirtualInputManager)
-	AutoSkillInterval = 0.25,    -- ออโต้สกิล: เว้นกี่วินาทีต่อสกิล
+	SkillHold = 0,            -- ออโต้สกิล: กดปุ่มค้างกี่วินาที (ปุ่มจริงผ่าน VirtualInputManager)
+	AutoSkillInterval = 0,    -- ออโต้สกิล: เว้นกี่วินาทีต่อสกิล
 	SaberBackOff = 3,            -- รองหยดน้ำ: ถอยตัวห่างจุดหยดกี่ studs (ให้แก้วที่ถืออยู่ใต้หยดพอดี)
 	TpHeight = 300,              -- วาปเกาะ: ลอยสูงจากเกาะกี่ studs แล้วตกลงมา
 	ChestCycleWait = 25,         -- Auto Chest: รอกี่วินาทีก่อนวนเก็บรอบใหม่
@@ -1696,8 +1696,8 @@ pcall(function()
 			if alive and (m == "FireServer" or m == "InvokeServer") and not checkcaller() and typeof(self) == "Instance" then
 				local nm = (self :: Instance).Name
 				if X.logAll and #X.allLog < 800 then
+					local packed0 = table.pack(...)
 					pcall(function()
-						local packed0 = table.pack(...)
 						local parts0 = {}
 						for i = 1, packed0.n do table.insert(parts0, fmtArg(packed0[i])) end
 						table.insert(X.allLog, (self :: Instance):GetFullName() .. ":" .. m .. "(" .. table.concat(parts0, ", ") .. ")")
